@@ -1,0 +1,91 @@
+{
+  "app": {
+    "name": "Maintenance System",
+    "logout": "Logout"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "dashboardAdmin": "Admin Dashboard",
+    "dashboardSchool": "School Dashboard",
+    "dashboardLeader": "Team Leader Dashboard",
+    "dashboardWorker": "Worker Dashboard",
+    "dashboardWarehouse": "Warehouse Dashboard",
+    "tickets": "Tickets",
+    "myTasks": "My Tasks",
+    "regions": "Regions",
+    "schools": "Schools",
+    "teams": "Teams",
+    "teamLeaders": "Team Leaders",
+    "workers": "Workers",
+    "categories": "Categories",
+    "inventory": "Inventory",
+    "materialRequests": "Material Requests",
+    "settings": "Settings",
+    "reports": "Reports",
+    "sla": "SLA",
+    "preventive": "Preventive",
+    "audit": "Audit Logs"
+  },
+  "common": {
+    "add": "Add",
+    "edit": "Edit",
+    "save": "Save",
+    "cancel": "Cancel",
+    "view": "View",
+    "search": "Search",
+    "loading": "Loading...",
+    "uploading": "Uploading...",
+    "noData": "No records found",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page",
+    "of": "of",
+    "all": "All",
+    "active": "Active",
+    "inactive": "Inactive",
+    "success": "Success",
+    "error": "Error"
+  },
+  "tickets": {
+    "title": "Maintenance Tickets",
+    "new": "New Ticket",
+    "searchPlaceholder": "Search tickets...",
+    "allStatuses": "All Statuses",
+    "editTicket": "Edit Ticket",
+    "noTickets": "No tickets found"
+  },
+  "worker": {
+    "startWork": "Start Work",
+    "completeTask": "Complete Task",
+    "workPhotos": "Work Photos",
+    "issuePhotos": "Issue Photos (from school)",
+    "saveNotes": "Save Notes",
+    "uploadFailed": "Upload failed",
+    "photosUploaded": "Photos uploaded"
+  },
+  "school": {
+    "submitReport": "Submit Report",
+    "trackMaintenance": "Track Maintenance & Repairs",
+    "appointments": "Scheduled Visits"
+  },
+  "leader": {
+    "pendingReviews": "Pending Reviews",
+    "approve": "Approve",
+    "reject": "Reject",
+    "rework": "Rework"
+  },
+  "settings": {
+    "title": "System Settings",
+    "roles": "Role Permissions",
+    "rolesDesc": "Permissions assigned to each role in the system"
+  },
+  "inventory": {
+    "categories": {
+      "electrical": "Electrical Tools",
+      "plumbing": "Plumbing Tools",
+      "ac": "AC Tools",
+      "general": "General Tools",
+      "consumables": "Consumables"
+    }
+  }
+}

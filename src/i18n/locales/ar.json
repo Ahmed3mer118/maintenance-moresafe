@@ -1,0 +1,91 @@
+{
+  "app": {
+    "name": "نظام الصيانة",
+    "logout": "تسجيل الخروج"
+  },
+  "nav": {
+    "dashboard": "لوحة التحكم",
+    "dashboardAdmin": "لوحة الأدمن",
+    "dashboardSchool": "لوحة المدرسة",
+    "dashboardLeader": "لوحة قائد الفريق",
+    "dashboardWorker": "لوحة العامل",
+    "dashboardWarehouse": "لوحة المخزن",
+    "tickets": "البلاغات",
+    "myTasks": "مهامي",
+    "regions": "المناطق",
+    "schools": "المدارس",
+    "teams": "الفرق",
+    "teamLeaders": "قادة الفرق",
+    "workers": "العاملين",
+    "categories": "الأصناف",
+    "inventory": "المخزن",
+    "materialRequests": "طلبات المواد",
+    "settings": "الإعدادات",
+    "reports": "التقارير",
+    "sla": "اتفاقية الخدمة",
+    "preventive": "الصيانة الوقائية",
+    "audit": "سجل التدقيق"
+  },
+  "common": {
+    "add": "إضافة",
+    "edit": "تعديل",
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "view": "عرض",
+    "search": "بحث",
+    "loading": "جاري التحميل...",
+    "uploading": "جاري الرفع...",
+    "noData": "لا توجد بيانات",
+    "previous": "السابق",
+    "next": "التالي",
+    "page": "صفحة",
+    "of": "من",
+    "all": "الكل",
+    "active": "نشط",
+    "inactive": "غير نشط",
+    "success": "تم بنجاح",
+    "error": "خطأ"
+  },
+  "tickets": {
+    "title": "بلاغات الصيانة",
+    "new": "بلاغ جديد",
+    "searchPlaceholder": "بحث في البلاغات...",
+    "allStatuses": "كل الحالات",
+    "editTicket": "تعديل البلاغ",
+    "noTickets": "لا توجد بلاغات"
+  },
+  "worker": {
+    "startWork": "بدء العمل",
+    "completeTask": "إنهاء المهمة",
+    "workPhotos": "صور العمل",
+    "issuePhotos": "صور المشكلة (من المدرسة)",
+    "saveNotes": "حفظ الملاحظات",
+    "uploadFailed": "فشل رفع الصور",
+    "photosUploaded": "تم رفع الصور"
+  },
+  "school": {
+    "submitReport": "إرسال بلاغ",
+    "trackMaintenance": "متابعة الصيانة والتصليحات",
+    "appointments": "مواعيد الزيارات"
+  },
+  "leader": {
+    "pendingReviews": "بانتظار المراجعة",
+    "approve": "موافقة",
+    "reject": "رفض",
+    "rework": "إعادة عمل"
+  },
+  "settings": {
+    "title": "إعدادات النظام",
+    "roles": "صلاحيات الأدوار",
+    "rolesDesc": "الصلاحيات الممنوحة لكل دور في النظام"
+  },
+  "inventory": {
+    "categories": {
+      "electrical": "أدوات كهربائية",
+      "plumbing": "أدوات سباكة",
+      "ac": "أدوات تكييف",
+      "general": "أدوات عامة",
+      "consumables": "مستهلكات"
+    }
+  }
+}
