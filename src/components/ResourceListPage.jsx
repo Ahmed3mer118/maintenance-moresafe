@@ -22,13 +22,16 @@ export default function ResourceListPage({
   onViewItem,
   statusField,
   searchPlaceholder,
+  canCreate = true,
+  canEdit = true,
+  canToggleStatus = true,
 }) {
   const { t } = useTranslation();
   const [filters, setFilters] = useState({ page: 1, limit: 20, search: '' });
   const [modal, setModal] = useState({ open: false, mode: 'view', item: null });
   const { data, isLoading, refetch } = useListHook(filters);
-  const createMutation = useCreateHook?.();
-  const updateMutation = useUpdateHook?.();
+  const createMutation = canCreate ? useCreateHook?.() : undefined;
+  const updateMutation = canEdit || canToggleStatus ? useUpdateHook?.() : undefined;
   const { addToast } = useToast();
   const items = data?.data || [];
   const pagination = data?.pagination;
@@ -95,7 +98,7 @@ export default function ResourceListPage({
     <div className="page-container space-y-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <h1 className="text-2xl font-bold">{title}</h1>
-        {createMutation && (
+        {createMutation && canCreate && (
           <Button onClick={() => openModal('add')}>
             <Plus className="h-4 w-4" />
             {t('common.add')}
@@ -134,6 +137,7 @@ export default function ResourceListPage({
                   {columns.map((col) => (
                     <td key={col.key} className="px-4 py-3">
                       {col.key === statusField && statusField ? (
+                        canToggleStatus && updateMutation ? (
                         <button
                           type="button"
                           onClick={() => toggleStatus(item)}
@@ -141,6 +145,11 @@ export default function ResourceListPage({
                         >
                           {item[statusField] ? t('common.active') : t('common.inactive')}
                         </button>
+                        ) : (
+                        <span className={`badge ${item[statusField] ? 'bg-emerald-50 text-emerald-800 border-emerald-200/80' : 'bg-gray-50 text-gray-600 border-gray-200/90'}`}>
+                          {item[statusField] ? t('common.active') : t('common.inactive')}
+                        </span>
+                        )
                       ) : col.render ? (
                         col.render(item)
                       ) : (
@@ -151,7 +160,7 @@ export default function ResourceListPage({
                   <td className="px-4 py-3">
                     <div className="flex justify-end gap-1">
                       <IconButton icon={Eye} label={t('common.view')} variant="primary" onClick={() => (onViewItem ? onViewItem(item) : openModal('view', item))} />
-                      {updateMutation && (
+                      {updateMutation && canEdit && (
                         <IconButton icon={Pencil} label={t('common.edit')} onClick={() => openModal('edit', item)} />
                       )}
                     </div>

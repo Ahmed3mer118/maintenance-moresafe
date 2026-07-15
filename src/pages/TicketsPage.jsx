@@ -8,6 +8,8 @@ import { Plus, Search } from 'lucide-react';
 
 import { useTickets } from '../hooks/useApi';
 
+import { usePermissions } from '../hooks/usePermissions';
+
 import Button from '../components/ui/Button';
 
 import StatusBadge from '../components/ui/StatusBadge';
@@ -28,6 +30,8 @@ export default function TicketsPage() {
 
   const navigate = useNavigate();
 
+  const { canCreateTicket } = usePermissions();
+
   const [filters, setFilters] = useState({ page: 1, limit: 20, search: '', status: '' });
 
   const { data, isLoading } = useTickets(filters);
@@ -46,12 +50,13 @@ export default function TicketsPage() {
 
         <h1 className="text-2xl font-bold">{t('tickets.title')}</h1>
 
-      
+        {canCreateTicket && (
         <Button onClick={() => navigate('/tickets/new')}>
 
           <Plus className="h-4 w-4" /> {t('tickets.new')}
 
         </Button>
+        )}
 
       </div>
 
@@ -123,7 +128,7 @@ export default function TicketsPage() {
 
             >
 
-              <div className="flex-1">
+              <div className="flex-1 p-4">
 
                 <div className="flex flex-wrap items-center gap-2">
 

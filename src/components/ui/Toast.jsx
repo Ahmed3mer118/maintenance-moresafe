@@ -22,29 +22,38 @@ export function ToastProvider({ children }) {
   };
 
   const colors = {
-    success: 'bg-green-600',
-    error: 'bg-red-600',
-    info: 'bg-brand-600',
+    success: 'bg-emerald-600 text-white',
+    error: 'bg-red-600 text-white',
+    info: 'bg-amber-500 text-amber-950',
   };
 
   return (
     <ToastContext.Provider value={{ addToast }}>
       {children}
-      <div className="fixed bottom-4 right-4 z-[100] flex flex-col gap-2 sm:bottom-6 sm:right-6">
+      <div
+        className="fixed bottom-4 end-4 z-[10001] flex flex-col gap-2 sm:bottom-6 sm:end-6"
+        aria-live="polite"
+        aria-relevant="additions"
+      >
         <AnimatePresence>
           {toasts.map((toast) => {
             const Icon = icons[toast.type];
             return (
               <motion.div
                 key={toast.id}
+                role="status"
                 initial={{ opacity: 0, y: 20, scale: 0.95 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, x: 100 }}
-                className={`flex items-center gap-3 rounded-lg px-4 py-3 text-white shadow-elevated ${colors[toast.type]}`}
+                className={`flex items-center gap-3 rounded-2xl px-4 py-3 shadow-elevated ${colors[toast.type]}`}
               >
-                <Icon className="h-5 w-5 shrink-0" />
+                <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
                 <span className="text-sm font-medium">{toast.message}</span>
-                <button onClick={() => setToasts((p) => p.filter((t) => t.id !== toast.id))}>
+                <button
+                  type="button"
+                  aria-label="Dismiss notification"
+                  onClick={() => setToasts((p) => p.filter((t) => t.id !== toast.id))}
+                >
                   <X className="h-4 w-4" />
                 </button>
               </motion.div>

@@ -6,19 +6,19 @@ export function cn(...inputs) {
 }
 
 export const STATUS_COLORS = {
-  new: 'bg-black text-white',
-  assigned: 'bg-gray-500 text-white',
-  accepted: 'bg-blue-500 text-white',
-  in_progress: 'bg-yellow-500 text-black',
-  waiting_materials: 'bg-orange-500 text-white',
-  under_review: 'bg-purple-500 text-white',
-  approved: 'bg-green-500 text-white',
-  closed: 'bg-green-800 text-white',
-  rejected: 'bg-red-500 text-white',
-  needs_rework: 'bg-red-500 text-white',
-  cancelled: 'bg-gray-500 text-white',
-  not_started: 'bg-black text-white',
-  completed: 'bg-green-500 text-white',
+  new: 'bg-slate-50 text-slate-700 border-slate-200/90',
+  assigned: 'bg-gray-50 text-gray-600 border-gray-200/90',
+  accepted: 'bg-slate-50 text-slate-700 border-slate-200/90',
+  in_progress: 'bg-amber-50 text-amber-800 border-amber-200/80',
+  waiting_materials: 'bg-amber-50 text-amber-900 border-amber-200/80',
+  under_review: 'bg-violet-50/95 text-violet-800 border-violet-200/80',
+  approved: 'bg-emerald-50/90 text-emerald-800 border-emerald-200/80',
+  closed: 'bg-emerald-50/90 text-emerald-900 border-emerald-200/80',
+  rejected: 'bg-red-50/90 text-red-800 border-red-200/80',
+  needs_rework: 'bg-red-50/90 text-red-800 border-red-200/80',
+  cancelled: 'bg-gray-50 text-gray-600 border-gray-200/90',
+  not_started: 'bg-slate-50 text-slate-700 border-slate-200/90',
+  completed: 'bg-emerald-50/90 text-emerald-800 border-emerald-200/80',
 };
 
 export function formatStatus(status) {
@@ -28,7 +28,6 @@ export function formatStatus(status) {
 export function resolveImageUrl(url) {
   if (!url) return '';
   if (url.startsWith('http') || url.startsWith('data:')) return url;
-  // Use relative path — Vite proxies /uploads to backend; avoids wrong origin + auth errors
   return url.startsWith('/') ? url : `/${url}`;
 }
 

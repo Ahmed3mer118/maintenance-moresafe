@@ -1,16 +1,97 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMemo } from 'react';
+import { useSelector } from 'react-redux';
 import api, { getErrorMessage } from '../lib/api';
-import { queryKeys } from '../lib/queryClient';
+import { queryKeys, cachePolicy } from '../lib/queryClient';
+import { selectUser } from '../store/authSlice';
+import { resolveDashboardPayload } from '../lib/dashboardData';
+import {
+  getLeaderTeamIds,
+  isAdmin,
+  isTeamLeader,
+  leaderListFilters,
+  schoolBelongsToLeaderTeams,
+  teamBelongsToLeader,
+  workerBelongsToLeaderTeams,
+} from '../lib/permissions';
 
 // Dashboard
-export const useDashboard = () =>
+export const useDashboard = (options = {}) =>
   useQuery({
     queryKey: queryKeys.dashboard,
     queryFn: async () => {
       const { data } = await api.get('/dashboard');
       return data.data;
     },
+    ...cachePolicy.dashboard,
+    ...options,
   });
+
+export function useAuthProfile(options = {}) {
+  const user = useSelector(selectUser);
+  return useQuery({
+    queryKey: ['auth', 'me', user?._id || user?.id],
+    queryFn: async () => {
+      const { data } = await api.get('/auth/me');
+      return data.data;
+    },
+    enabled: !!user,
+    ...cachePolicy.reference,
+    ...options,
+  });
+}
+
+export function useLeaderTeams() {
+  const user = useSelector(selectUser);
+  const leaderOnly = isTeamLeader(user) && !isAdmin(user);
+  const { data: profile } = useAuthProfile({ enabled: leaderOnly });
+  const { data: dashboard } = useDashboard({ enabled: leaderOnly });
+  const teamIds = useMemo(
+    () => getLeaderTeamIds(profile, user, resolveDashboardPayload(dashboard)),
+    [profile, user, dashboard]
+  );
+  return { user, teamIds, leaderOnly, profile };
+}
+
+function filterListByLeader(query, shouldFilter, teamIds, belongsFn) {
+  if (!shouldFilter || !query.data?.data) return query;
+  const filtered = query.data.data.filter((item) => belongsFn(item, teamIds));
+  return {
+    ...query,
+    data: { ...query.data, data: filtered },
+  };
+}
+
+export function useSchoolsListForRole(filters = {}) {
+  const { teamIds, leaderOnly } = useLeaderTeams();
+  const roleFilters = leaderOnly ? leaderListFilters(teamIds) : {};
+  const query = schools.useList({ ...roleFilters, ...filters });
+  return filterListByLeader(query, leaderOnly && teamIds.length > 0, teamIds, (school, ids) =>
+    schoolBelongsToLeaderTeams(school, ids)
+  );
+}
+
+export function useTeamsListForRole(filters = {}) {
+  const { user, teamIds, leaderOnly } = useLeaderTeams();
+  const roleFilters = leaderOnly ? leaderListFilters(teamIds) : {};
+  const query = teams.useList({ ...roleFilters, ...filters });
+  return filterListByLeader(query, leaderOnly, teamIds, (team, ids) =>
+    teamBelongsToLeader(team, user?._id || user?.id, ids)
+  );
+}
+
+export function useWorkersListForRole(filters = {}) {
+  const { teamIds, leaderOnly } = useLeaderTeams();
+  const roleFilters = leaderOnly
+    ? teamIds.length
+      ? { teamIds: teamIds.join(',') }
+      : { scope: 'leader' }
+    : {};
+  const query = workers.useList({ ...roleFilters, ...filters });
+  return filterListByLeader(query, leaderOnly && teamIds.length > 0, teamIds, (worker, ids) =>
+    workerBelongsToLeaderTeams(worker, ids)
+  );
+}
 
 // Tickets
 export const useTickets = (filters = {}) =>

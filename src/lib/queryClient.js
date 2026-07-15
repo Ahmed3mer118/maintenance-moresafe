@@ -1,11 +1,21 @@
 import { QueryClient } from '@tanstack/react-query';
 
+export const cachePolicy = {
+  reference: { staleTime: 5 * 60 * 1000 },
+  transactional: { staleTime: 90 * 1000 },
+  dashboard: { staleTime: 2 * 60 * 1000 },
+  logs: { staleTime: 30 * 1000 },
+  notifications: { staleTime: 15 * 1000 },
+  settings: { staleTime: 10 * 60 * 1000 },
+};
+
 export const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      staleTime: 30 * 1000,
+      staleTime: cachePolicy.transactional.staleTime,
       retry: 1,
       refetchOnWindowFocus: false,
+      refetchOnReconnect: true,
     },
   },
 });

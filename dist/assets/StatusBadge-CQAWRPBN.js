@@ -1,0 +1,1 @@
+import{j as t}from"./vendor-react-CUQJWCfY.js";import{b as o,c as e,S as n}from"./index-CgTU3W8c.js";function S({status:a,className:r}){const s=n[a]||"bg-gray-50 text-gray-600 border-gray-200/90";return t.jsx("span",{className:e("badge",s,r),children:o(a)})}export{S};

@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
@@ -29,7 +30,7 @@ import { cn } from '../../lib/utils';
 import { getDashboardPath, getDashboardNavKey } from '../../lib/roleRoutes';
 import LanguageSwitcher from './LanguageSwitcher';
 
-export default function Layout({ children }) {
+function Layout({ children }) {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
@@ -73,18 +74,19 @@ export default function Layout({ children }) {
   };
 
   return (
-    <div className="flex min-h-screen w-full">
+    <div className="flex min-h-screen w-full bg-[#f4f7fb] dark:bg-gray-950">
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/50 lg:hidden"
+          className="fixed inset-0 z-40 bg-[rgba(15,36,64,0.5)] backdrop-blur-sm lg:hidden"
           onClick={() => dispatch(setSidebarOpen(false))}
+          aria-hidden="true"
         />
       )}
 
       <aside
         className={cn(
-          'fixed inset-y-0 z-50 flex w-64 flex-shrink-0 flex-col bg-white shadow-elevated transition-transform duration-300 ease-in-out dark:bg-gray-900',
-          isRtl ? 'right-0' : 'left-0',
+          'fixed inset-y-0 z-50 flex w-[264px] flex-shrink-0 flex-col bg-gradient-to-b from-navy to-[#28456e] shadow-elevated transition-transform duration-300 ease-in-out',
+          isRtl ? 'start-0' : 'start-0',
           'lg:static lg:translate-x-0',
           sidebarOpen
             ? 'translate-x-0'
@@ -92,13 +94,21 @@ export default function Layout({ children }) {
               ? 'translate-x-full lg:translate-x-0'
               : '-translate-x-full lg:translate-x-0'
         )}
+        aria-label={t('app.name')}
       >
-        <div className="flex h-16 items-center justify-between border-b px-4 dark:border-gray-800">
-          <div className="flex items-center gap-2">
-            <Wrench className="h-7 w-7 shrink-0 text-brand-600" />
-            <span className="truncate font-bold text-brand-700 dark:text-brand-400">{t('app.name')}</span>
+        <div className="flex h-16 items-center justify-between border-b border-white/10 px-4">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-500 shadow-nav-active">
+              <Wrench className="h-5 w-5 shrink-0 text-white" />
+            </div>
+            <span className="truncate text-sm font-extrabold text-white">{t('app.name')}</span>
           </div>
-          <button type="button" className="shrink-0 lg:hidden" onClick={() => dispatch(setSidebarOpen(false))}>
+          <button
+            type="button"
+            className="shrink-0 rounded-xl p-1.5 text-[#cdd9ea] hover:bg-white/10 lg:hidden"
+            onClick={() => dispatch(setSidebarOpen(false))}
+            aria-label="Close menu"
+          >
             <X className="h-5 w-5" />
           </button>
         </div>
@@ -112,37 +122,48 @@ export default function Layout({ children }) {
               onClick={() => dispatch(setSidebarOpen(false))}
               className={({ isActive }) =>
                 cn(
-                  'mb-1 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
+                  'mb-1 flex items-center gap-3 rounded-[11px] px-3 py-2.5 text-[13px] font-semibold transition-all',
                   isActive
-                    ? 'bg-brand-50 text-brand-700 dark:bg-brand-900/30 dark:text-brand-400'
-                    : 'text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800'
+                    ? 'bg-brand-500 text-white shadow-nav-active'
+                    : 'text-[#cdd9ea] hover:bg-white/10'
                 )
               }
             >
-              <Icon className="h-5 w-5 shrink-0" />
+              <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
               <span className="truncate">{t(labelKey)}</span>
             </NavLink>
           ))}
         </nav>
 
-        <div className="border-t p-3 dark:border-gray-800">
-          <div className="mb-2 truncate px-3 text-xs text-gray-500">
-            {user?.firstName} {user?.lastName}
+        <div className="border-t border-white/10 bg-[#1a3354] p-3">
+          <div className="mb-2 flex items-center gap-3 px-2">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-brand-600 text-xs font-bold text-white">
+              {user?.firstName?.[0]}
+              {user?.lastName?.[0]}
+            </div>
+            <div className="min-w-0 truncate text-xs text-[#cdd9ea]">
+              {user?.firstName} {user?.lastName}
+            </div>
           </div>
           <button
             type="button"
             onClick={handleLogout}
-            className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20"
+            className="flex w-full items-center gap-3 rounded-[11px] px-3 py-2.5 text-[13px] font-semibold text-red-300 transition-colors hover:bg-white/10"
           >
-            <LogOut className="h-5 w-5 shrink-0" />
+            <LogOut className="h-5 w-5 shrink-0" aria-hidden="true" />
             <span className="truncate">{t('app.logout')}</span>
           </button>
         </div>
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between border-b bg-white/80 px-4 backdrop-blur dark:border-gray-800 dark:bg-gray-900/80">
-          <button type="button" className="shrink-0 lg:hidden" onClick={() => dispatch(setSidebarOpen(true))}>
+        <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between border-b border-[#e8edf4] bg-white/95 px-4 backdrop-blur-md dark:border-gray-800 dark:bg-gray-900/95">
+          <button
+            type="button"
+            className="shrink-0 rounded-xl p-2 text-navy hover:bg-[#f9fbfe] dark:text-gray-200 dark:hover:bg-gray-800 lg:hidden"
+            onClick={() => dispatch(setSidebarOpen(true))}
+            aria-label="Open menu"
+          >
             <Menu className="h-6 w-6" />
           </button>
           <div className="min-w-0 flex-1" />
@@ -151,14 +172,19 @@ export default function Layout({ children }) {
             <button
               type="button"
               onClick={() => dispatch(toggleDarkMode())}
-              className="rounded-lg p-2 hover:bg-gray-100 dark:hover:bg-gray-800"
+              className="rounded-xl border border-[#e3e9f2] p-2 text-navy hover:bg-[#f9fbfe] dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800"
+              aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
             >
               {darkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </button>
-            <NavLink to="/notifications" className="relative rounded-lg p-2 hover:bg-gray-100 dark:hover:bg-gray-800">
+            <NavLink
+              to="/notifications"
+              className="relative rounded-xl border border-[#e3e9f2] p-2 text-navy hover:bg-[#f9fbfe] dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800"
+              aria-label={unreadCount > 0 ? `Notifications (${unreadCount} unread)` : 'Notifications'}
+            >
               <Bell className="h-5 w-5" />
               {unreadCount > 0 && (
-                <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[10px] text-white">
+                <span className="absolute -end-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[10px] font-black text-white">
                   {unreadCount > 9 ? '9+' : unreadCount}
                 </span>
               )}
@@ -171,3 +197,5 @@ export default function Layout({ children }) {
     </div>
   );
 }
+
+export default memo(Layout);

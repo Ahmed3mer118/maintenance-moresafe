@@ -4,9 +4,11 @@ import Card, { StatCard } from '../../components/ui/Card';
 import StatusBadge from '../../components/ui/StatusBadge';
 import Button from '../../components/ui/Button';
 import { formatDate } from '../../lib/utils';
+import { pickKpis } from '../../lib/dashboardData';
 
 export default function WarehouseDashboard({ data }) {
-  const { kpis = {}, pendingRequests = [], lowStockItems = [] } = data || {};
+  const { pendingRequests = [], lowStockItems = [] } = data || {};
+  const kpis = pickKpis(data || {});
 
   return (
     <div className="page-container space-y-6 pb-8">

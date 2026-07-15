@@ -61,15 +61,16 @@ export default function MaterialRequestModal({ open, onClose, ticketId, ticketTa
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-4 sm:items-center">
-      <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl bg-white p-4 dark:bg-gray-900">
-        <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-lg font-bold">Request Materials / طلب مواد</h2>
-          <button type="button" onClick={onClose} className="rounded-lg p-1 hover:bg-gray-100 dark:hover:bg-gray-800">
+    <div className="modal-overlay">
+      <div className="modal-panel max-w-lg p-0">
+        <div className="modal-header">
+          <h2 className="text-lg font-extrabold tracking-tight text-navy dark:text-gray-100">Request Materials / طلب مواد</h2>
+          <button type="button" onClick={onClose} className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#e3e9f2] text-muted hover:bg-[#f9fbfe] dark:border-gray-700 dark:hover:bg-gray-800" aria-label="Close">
             <X className="h-5 w-5" />
           </button>
         </div>
 
+        <div className="space-y-4 px-6 py-5">
         <Input
           label="Search items / بحث"
           placeholder="SKU or name..."
@@ -121,11 +122,12 @@ export default function MaterialRequestModal({ open, onClose, ticketId, ticketTa
           onChange={(e) => setNotes(e.target.value)}
         />
 
-        <div className="mt-4 flex gap-2">
+        <div className="modal-footer -mx-0 mt-0">
+          <Button variant="secondary" onClick={onClose}>Cancel</Button>
           <Button onClick={handleSubmit} disabled={createRequest.isPending}>
             Submit Request
           </Button>
-          <Button variant="secondary" onClick={onClose}>Cancel</Button>
+        </div>
         </div>
       </div>
     </div>

@@ -1,4 +1,4 @@
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, Navigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft } from 'lucide-react';
@@ -7,11 +7,16 @@ import Card, { StatCard } from '../components/ui/Card';
 import StatusBadge from '../components/ui/StatusBadge';
 import { formatDate } from '../lib/utils';
 import { CheckCircle, Clock, Star } from 'lucide-react';
+import { useLeaderTeams } from '../hooks/useApi';
+import { usePermissions } from '../hooks/usePermissions';
+import { workerBelongsToLeaderTeams } from '../lib/permissions';
 
 export default function WorkerDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const { isTeamLeader } = usePermissions();
+  const { teamIds, leaderOnly } = useLeaderTeams();
 
   const { data, isLoading } = useQuery({
     queryKey: ['workerProfile', id],
@@ -25,6 +30,11 @@ export default function WorkerDetailPage() {
   if (!data?.worker) return <div className="page-container">Worker not found</div>;
 
   const { worker, recentTasks = [], stats = [] } = data;
+
+  if (leaderOnly && isTeamLeader && !workerBelongsToLeaderTeams(worker, teamIds)) {
+    return <Navigate to="/workers" replace />;
+  }
+
   const approved = stats.find((s) => s._id === 'approved')?.count || 0;
   const completed = stats.find((s) => s._id === 'completed')?.count || 0;
   const totalHours = stats.reduce((sum, s) => sum + (s.totalHours || 0), 0);

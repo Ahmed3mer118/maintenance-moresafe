@@ -16,7 +16,7 @@ export default function Button({
     ghost: 'btn-ghost',
   };
   const sizes = {
-    sm: 'px-3 py-1.5 text-xs',
+    sm: 'rounded-lg px-3 py-1.5 text-xs',
     md: '',
     lg: 'px-6 py-3 text-base',
   };
@@ -26,10 +26,11 @@ export default function Button({
       type={type}
       className={cn(variants[variant], sizes[size], className)}
       disabled={loading || props.disabled}
+      aria-busy={loading || undefined}
       {...props}
     >
       {loading ? (
-        <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+        <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent" aria-hidden="true" />
       ) : null}
       {children}
     </button>

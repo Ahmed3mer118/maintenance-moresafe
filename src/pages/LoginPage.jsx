@@ -3,6 +3,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Wrench } from 'lucide-react';
 import api from '../lib/api';
 import { setCredentials } from '../store/authSlice';
@@ -19,6 +20,7 @@ export default function LoginPage() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { addToast } = useToast();
+  const { t } = useTranslation();
   const {
     register,
     handleSubmit,
@@ -37,21 +39,24 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-brand-600 to-brand-900 p-4">
-      <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-elevated dark:bg-gray-900">
-        <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-100 dark:bg-brand-900/30">
-            <Wrench className="h-8 w-8 text-brand-600" />
+    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-navy via-[#28456e] to-[#1a3354] p-4">
+      <div className="w-full max-w-md overflow-hidden rounded-2xl border border-[#e3e9f2]/80 bg-white shadow-card dark:border-gray-800 dark:bg-gray-900">
+        <div className="border-b border-[#e8edf4] bg-gradient-to-b from-[#fafbfd] to-white px-8 py-8 text-center dark:border-gray-800 dark:from-gray-900 dark:to-gray-900">
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-[13px] bg-brand-500 shadow-btn-primary">
+            <Wrench className="h-8 w-8 text-white" />
           </div>
-          <h1 className="text-2xl font-bold">Maintenance ERP</h1>
-          <p className="text-sm text-gray-500">Sign in to your account</p>
+          <h1 className="text-lg font-extrabold tracking-tight text-navy dark:text-gray-100">
+            {t('app.name')}
+          </h1>
+          <p className="mt-1 text-sm text-muted">Sign in to your account</p>
         </div>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 p-8">
           <Input
             label="Email"
             type="email"
             placeholder="admin@erp.com"
+            autoComplete="email"
             error={errors.email?.message}
             {...register('email')}
           />
@@ -59,6 +64,7 @@ export default function LoginPage() {
             label="Password"
             type="password"
             placeholder="••••••••"
+            autoComplete="current-password"
             error={errors.password?.message}
             {...register('password')}
           />
@@ -67,7 +73,7 @@ export default function LoginPage() {
           </Button>
         </form>
 
-        <p className="mt-6 text-center text-xs text-gray-400">
+        <p className="border-t border-[#e8edf4] px-8 py-4 text-center text-[11px] text-muted dark:border-gray-800">
           Demo: admin@erp.com / Admin@123
         </p>
       </div>

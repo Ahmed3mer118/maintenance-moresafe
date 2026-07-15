@@ -1,5 +1,6 @@
 import { Navigate } from 'react-router-dom';
 import { useDashboard } from '../hooks/useApi';
+import { resolveDashboardPayload } from '../lib/dashboardData';
 import AdminDashboard from './dashboards/AdminDashboard';
 import LeaderDashboard from './dashboards/LeaderDashboard';
 import WorkerDashboard from './dashboards/WorkerDashboard';
@@ -19,7 +20,7 @@ export default function DashboardPage({ forcedType }) {
     );
   }
 
-  const dashData = data?.data;
+  const dashData = resolveDashboardPayload(data);
 
   if (type === 'admin') return <AdminDashboard data={dashData} isLoading={isLoading} />;
   if (type === 'leader') return <LeaderDashboard data={dashData} isLoading={isLoading} refetch={refetch} />;

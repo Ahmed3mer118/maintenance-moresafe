@@ -6,46 +6,104 @@
   html {
     @apply scroll-smooth;
   }
+
   body {
-    @apply bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100;
+    @apply bg-[#f4f7fb] text-[#22303f] antialiased;
+    line-height: 1.7;
+    font-family: 'Cairo', system-ui, sans-serif;
+  }
+
+  html[dir='ltr'] body {
+    font-family: system-ui, sans-serif;
+  }
+
+  .dark body {
+    @apply bg-gray-950 text-gray-100;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c5d0de;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
 @layer components {
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-2 font-bold transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
   }
+
   .btn-primary {
-    @apply btn bg-brand-600 text-white hover:bg-brand-700 focus:ring-brand-500;
+    @apply btn rounded-xl bg-brand-500 px-4 py-2.5 text-sm text-white shadow-btn-primary hover:bg-brand-600 focus:ring-brand-500/30;
   }
+
   .btn-secondary {
-    @apply btn bg-white text-gray-700 border border-gray-300 hover:bg-gray-50 dark:bg-gray-800 dark:text-gray-200 dark:border-gray-600 dark:hover:bg-gray-700;
+    @apply btn rounded-xl border border-[#e3e9f2] bg-white px-4 py-2.5 text-sm text-navy hover:bg-[#f9fbfe] focus:ring-brand-500/20 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700;
   }
+
   .btn-danger {
-    @apply btn bg-red-600 text-white hover:bg-red-700 focus:ring-red-500;
+    @apply btn rounded-xl bg-red-500 px-4 py-2.5 text-sm text-white hover:bg-red-600 focus:ring-red-500/30;
   }
+
   .btn-ghost {
-    @apply btn bg-transparent hover:bg-gray-100 dark:hover:bg-gray-800;
+    @apply btn rounded-xl border border-[#e3e9f2] bg-white px-4 py-2.5 text-sm text-navy hover:bg-[#f9fbfe] dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700;
   }
+
   .input {
-    @apply w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm placeholder:text-gray-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-gray-600 dark:bg-gray-800 dark:text-white;
+    @apply w-full rounded-xl border border-[#e3e9f2] bg-[#fbfcfe] px-3.5 py-2.5 text-sm outline-none transition-all placeholder:text-muted focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/15 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:focus:bg-gray-800;
   }
+
   .label {
-    @apply mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300;
+    @apply mb-1.5 block text-sm font-bold text-navy dark:text-gray-200;
   }
+
   .card {
-    @apply rounded-xl bg-white p-4 shadow-card dark:bg-gray-900 dark:border dark:border-gray-800;
+    @apply overflow-hidden rounded-2xl border border-[#e3e9f2]/80 bg-white shadow-card dark:border-gray-800 dark:bg-gray-900;
   }
+
   .badge {
-    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
+    @apply inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-[11px] font-semibold;
   }
+
   .page-container {
-    @apply mx-auto w-full max-w-7xl px-4 py-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-7xl p-4 lg:p-6;
   }
+
   [dir='rtl'] .page-container {
     @apply text-right;
   }
+
   .skeleton {
-    @apply animate-pulse rounded-lg bg-gray-200 dark:bg-gray-700;
+    @apply animate-pulse rounded-xl bg-[#e8edf4] dark:bg-gray-700;
+  }
+
+  .modal-overlay {
+    @apply fixed inset-0 z-50 flex items-end justify-center bg-[rgba(15,36,64,0.52)] p-4 backdrop-blur-sm sm:items-center;
+  }
+
+  .modal-panel {
+    @apply max-h-[92vh] w-full overflow-y-auto rounded-2xl bg-white shadow-2xl dark:bg-gray-900;
+  }
+
+  .modal-header {
+    @apply flex items-center justify-between border-b border-[#e8edf4] bg-gradient-to-b from-[#f8fafc] to-white px-6 py-5 dark:border-gray-800 dark:from-gray-900 dark:to-gray-900;
+  }
+
+  .modal-footer {
+    @apply flex justify-end gap-2 border-t border-[#e3e9f2] bg-[#f8fafc] px-6 py-4 dark:border-gray-800 dark:bg-gray-900/50;
   }
 }

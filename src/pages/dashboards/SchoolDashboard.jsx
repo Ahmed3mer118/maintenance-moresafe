@@ -1,45 +1,50 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Ticket, CheckCircle, Star, Plus, Calendar, Wrench } from 'lucide-react';
+import { Ticket, CheckCircle, Star, Plus, Calendar } from 'lucide-react';
 import Card, { StatCard } from '../../components/ui/Card';
 import StatusBadge from '../../components/ui/StatusBadge';
 import Button from '../../components/ui/Button';
 import { formatDate } from '../../lib/utils';
+import { pickKpis, formatStatValue } from '../../lib/dashboardData';
+import { usePermissions } from '../../hooks/usePermissions';
 
 export default function SchoolDashboard({ data }) {
   const navigate = useNavigate();
   const { t } = useTranslation();
-  const { openTickets, closedTickets, averageRating, recentTickets = [], pendingConfirmation = [] } = data || {};
+  const { canCreateTicket } = usePermissions();
+  const kpis = pickKpis(data || {});
+  const { recentTickets = [], pendingConfirmation = [] } = data || {};
 
-  const activeTickets = recentTickets.filter((t) => !['closed', 'cancelled'].includes(t.status));
+  const activeTickets = recentTickets.filter((ticket) => !['closed', 'cancelled'].includes(ticket.status));
+  const scheduledTickets = recentTickets.filter((ticket) => ticket.scheduledVisit);
 
   return (
     <div className="page-container space-y-6 pb-8">
       <div>
-        <h1 className="text-2xl font-bold">{t('nav.dashboardSchool')}</h1>
-        <p className="text-sm text-gray-500">Track maintenance for your school</p>
+        <h1 className="text-lg font-extrabold tracking-tight text-navy dark:text-gray-100">{t('nav.dashboardSchool')}</h1>
+        <p className="text-sm text-muted">Track maintenance for your school</p>
       </div>
 
       <div className="grid gap-3 grid-cols-2 sm:grid-cols-3">
-        <StatCard label="Open Tickets" value={openTickets} icon={Ticket} color="orange" />
-        <StatCard label="Closed Tickets" value={closedTickets} icon={CheckCircle} color="green" />
-        <StatCard label="Average Rating" value={Number(averageRating || 0).toFixed(1)} icon={Star} color="brand" />
+        <StatCard label="Open Tickets" value={kpis.openTickets} icon={Ticket} color="orange" />
+        <StatCard label="Closed Tickets" value={kpis.closedTickets} icon={CheckCircle} color="green" />
+        <StatCard label="Average Rating" value={formatStatValue(kpis.averageRating, { decimals: 1 })} icon={Star} color="brand" />
       </div>
 
-      {/* Submit Reports Section */}
-      <Card title={t('school.submitReport')}>
-        <p className="mb-4 text-sm text-gray-500">Report a maintenance issue at your school with photos and details.</p>
-        <Link to="/tickets/new">
-          <Button className="w-full sm:w-auto">
-            <Plus className="h-4 w-4" /> {t('tickets.new')}
-          </Button>
-        </Link>
-      </Card>
+      {canCreateTicket && (
+        <Card title={t('school.submitReport')}>
+          <p className="mb-4 text-sm text-muted">Report a maintenance issue at your school with photos and details.</p>
+          <Link to="/tickets/new">
+            <Button className="w-full sm:w-auto">
+              <Plus className="h-4 w-4" /> {t('tickets.new')}
+            </Button>
+          </Link>
+        </Card>
+      )}
 
-      {/* Track Maintenance Section */}
       <Card title={t('school.trackMaintenance')}>
         {activeTickets.length === 0 ? (
-          <p className="py-6 text-center text-sm text-gray-500">{t('tickets.noTickets')}</p>
+          <p className="py-6 text-center text-sm text-muted">{t('tickets.noTickets')}</p>
         ) : (
           <div className="space-y-2">
             {activeTickets.map((ticket) => (
@@ -47,12 +52,12 @@ export default function SchoolDashboard({ data }) {
                 key={ticket._id}
                 type="button"
                 onClick={() => navigate(`/tickets/${ticket._id}`)}
-                className="flex w-full items-center justify-between rounded-lg border p-3 text-start transition-colors hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-800"
+                className="flex w-full items-center justify-between rounded-lg border border-[#e3e9f2] p-3 text-start transition-colors hover:bg-brand-50/40 dark:border-gray-700 dark:hover:bg-gray-800"
               >
                 <div>
                   <span className="font-mono text-xs text-brand-600">{ticket.ticketNumber}</span>
                   <p className="font-medium">{ticket.title}</p>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-muted">
                     {ticket.category?.name} • {formatDate(ticket.createdAt)}
                     {ticket.scheduledVisit && ` • Visit: ${formatDate(ticket.scheduledVisit)}`}
                   </p>
@@ -67,24 +72,21 @@ export default function SchoolDashboard({ data }) {
         </Button>
       </Card>
 
-      {/* Appointments */}
       <Card title={t('school.appointments')}>
         <div className="space-y-2">
-          {recentTickets.filter((t) => t.scheduledVisit).length === 0 ? (
-            <p className="py-4 text-center text-sm text-gray-500">No scheduled visits</p>
+          {scheduledTickets.length === 0 ? (
+            <p className="py-4 text-center text-sm text-muted">No scheduled visits</p>
           ) : (
-            recentTickets
-              .filter((t) => t.scheduledVisit)
-              .map((t) => (
-                <div key={t._id} className="flex items-center gap-3 rounded-lg bg-gray-50 p-3 dark:bg-gray-800">
-                  <Calendar className="h-5 w-5 text-brand-500" />
-                  <div>
-                    <p className="font-medium">{t.title}</p>
-                    <p className="text-xs text-gray-500">{formatDate(t.scheduledVisit)}</p>
-                  </div>
-                  <StatusBadge status={t.status} className="ml-auto" />
+            scheduledTickets.map((ticket) => (
+              <div key={ticket._id} className="flex items-center gap-3 rounded-lg bg-[#fafbfd] p-3 dark:bg-gray-800">
+                <Calendar className="h-5 w-5 text-brand-500" />
+                <div>
+                  <p className="font-medium">{ticket.title}</p>
+                  <p className="text-xs text-muted">{formatDate(ticket.scheduledVisit)}</p>
                 </div>
-              ))
+                <StatusBadge status={ticket.status} className="ms-auto" />
+              </div>
+            ))
           )}
         </div>
       </Card>
@@ -92,14 +94,14 @@ export default function SchoolDashboard({ data }) {
       {pendingConfirmation.length > 0 && (
         <Card title="Awaiting Confirmation">
           <div className="space-y-2">
-            {pendingConfirmation.map((t) => (
-              <div key={t._id} className="flex items-center justify-between rounded-lg border border-green-200 bg-green-50 p-3 dark:border-green-900 dark:bg-green-900/20">
+            {pendingConfirmation.map((ticket) => (
+              <div key={ticket._id} className="flex items-center justify-between rounded-lg border border-emerald-200 bg-emerald-50 p-3 dark:border-green-900 dark:bg-green-900/20">
                 <div>
-                  <p className="font-mono text-xs text-brand-600">{t.ticketNumber}</p>
-                  <p className="font-medium">{t.title}</p>
+                  <p className="font-mono text-xs text-brand-600">{ticket.ticketNumber}</p>
+                  <p className="font-medium">{ticket.title}</p>
                 </div>
-                <Button size="sm" onClick={() => navigate(`/tickets/${t._id}`)}>
-                  <Wrench className="h-4 w-4" /> Confirm
+                <Button size="sm" onClick={() => navigate(`/tickets/${ticket._id}`)}>
+                  Confirm
                 </Button>
               </div>
             ))}

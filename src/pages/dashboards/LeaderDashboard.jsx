@@ -16,6 +16,8 @@ import IconButton from '../../components/ui/IconButton';
 import { useTaskAction } from '../../hooks/useApi';
 import { useToast } from '../../components/ui/Toast';
 import { formatDate, resolveImageUrl } from '../../lib/utils';
+import { pickKpis } from '../../lib/dashboardData';
+
 function ReviewTaskCard({ task, onDone }) {
   const { t } = useTranslation();
   const taskAction = useTaskAction();
@@ -82,6 +84,7 @@ function ReviewTaskCard({ task, onDone }) {
     </div>
   );
 }
+
 export default function LeaderDashboard({ data, isLoading, refetch }) {
   const navigate = useNavigate();
   const { t } = useTranslation();
@@ -94,7 +97,6 @@ export default function LeaderDashboard({ data, isLoading, refetch }) {
   }
 
   const {
-    kpis = {},
     teams = [],
     team,
     activeTickets = [],
@@ -102,6 +104,7 @@ export default function LeaderDashboard({ data, isLoading, refetch }) {
     teamWorkers = [],
     slaAlertTickets = [],
   } = data || {};
+  const kpis = pickKpis(data || {});
 
   const teamLabels = teams.length
     ? teams.map((t) => `${t.name} (${t.code})`).join(' • ')

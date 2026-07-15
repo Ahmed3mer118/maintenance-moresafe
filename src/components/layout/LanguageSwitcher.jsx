@@ -17,8 +17,8 @@ export default function LanguageSwitcher() {
     <button
       type="button"
       onClick={toggle}
-      className="rounded-lg px-2 py-1 text-xs font-semibold hover:bg-gray-100 dark:hover:bg-gray-800"
-      title={lang === 'ar' ? 'English' : 'العربية'}
+      className="rounded-xl border border-[#e3e9f2] px-2.5 py-1.5 text-xs font-bold text-navy hover:bg-[#f9fbfe] dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800"
+      aria-label={lang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية'}
     >
       {lang === 'ar' ? 'EN' : 'ع'}
     </button>
