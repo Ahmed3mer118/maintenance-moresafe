@@ -1,4 +1,4 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Ticket, CheckCircle, Star, Plus, Calendar } from 'lucide-react';
 import Card, { StatCard } from '../../components/ui/Card';
@@ -22,23 +22,21 @@ export default function SchoolDashboard({ data }) {
     <div className="page-container space-y-6 pb-8">
       <div>
         <h1 className="text-lg font-extrabold tracking-tight text-navy dark:text-gray-100">{t('nav.dashboardSchool')}</h1>
-        <p className="text-sm text-muted">Track maintenance for your school</p>
+        <p className="text-sm text-muted">{t('school.subtitle')}</p>
       </div>
 
       <div className="grid gap-3 grid-cols-2 sm:grid-cols-3">
-        <StatCard label="Open Tickets" value={kpis.openTickets} icon={Ticket} color="orange" />
-        <StatCard label="Closed Tickets" value={kpis.closedTickets} icon={CheckCircle} color="green" />
-        <StatCard label="Average Rating" value={formatStatValue(kpis.averageRating, { decimals: 1 })} icon={Star} color="brand" />
+        <StatCard label={t('school.openTickets')} value={kpis.openTickets} icon={Ticket} color="orange" />
+        <StatCard label={t('school.closedTickets')} value={kpis.closedTickets} icon={CheckCircle} color="green" />
+        <StatCard label={t('school.averageRating')} value={formatStatValue(kpis.averageRating, { decimals: 1 })} icon={Star} color="brand" />
       </div>
 
       {canCreateTicket && (
         <Card title={t('school.submitReport')}>
-          <p className="mb-4 text-sm text-muted">Report a maintenance issue at your school with photos and details.</p>
-          <Link to="/tickets/new">
-            <Button className="w-full sm:w-auto">
-              <Plus className="h-4 w-4" /> {t('tickets.new')}
-            </Button>
-          </Link>
+          <p className="mb-4 text-sm text-muted">{t('school.trackMaintenance')}</p>
+          <Button className="w-full sm:w-auto" onClick={() => navigate('/tickets/new')}>
+            <Plus className="h-4 w-4" /> {t('tickets.new')}
+          </Button>
         </Card>
       )}
 
@@ -59,7 +57,7 @@ export default function SchoolDashboard({ data }) {
                   <p className="font-medium">{ticket.title}</p>
                   <p className="text-xs text-muted">
                     {ticket.category?.name} • {formatDate(ticket.createdAt)}
-                    {ticket.scheduledVisit && ` • Visit: ${formatDate(ticket.scheduledVisit)}`}
+                    {ticket.scheduledVisit && ` • ${t('school.visitLabel')}: ${formatDate(ticket.scheduledVisit)}`}
                   </p>
                 </div>
                 <StatusBadge status={ticket.status} />
@@ -75,7 +73,7 @@ export default function SchoolDashboard({ data }) {
       <Card title={t('school.appointments')}>
         <div className="space-y-2">
           {scheduledTickets.length === 0 ? (
-            <p className="py-4 text-center text-sm text-muted">No scheduled visits</p>
+            <p className="py-4 text-center text-sm text-muted">{t('school.noVisits')}</p>
           ) : (
             scheduledTickets.map((ticket) => (
               <div key={ticket._id} className="flex items-center gap-3 rounded-lg bg-[#fafbfd] p-3 dark:bg-gray-800">
@@ -92,7 +90,7 @@ export default function SchoolDashboard({ data }) {
       </Card>
 
       {pendingConfirmation.length > 0 && (
-        <Card title="Awaiting Confirmation">
+        <Card title={t('school.awaitingConfirmation')}>
           <div className="space-y-2">
             {pendingConfirmation.map((ticket) => (
               <div key={ticket._id} className="flex items-center justify-between rounded-lg border border-emerald-200 bg-emerald-50 p-3 dark:border-green-900 dark:bg-green-900/20">
@@ -101,7 +99,7 @@ export default function SchoolDashboard({ data }) {
                   <p className="font-medium">{ticket.title}</p>
                 </div>
                 <Button size="sm" onClick={() => navigate(`/tickets/${ticket._id}`)}>
-                  Confirm
+                  {t('common.confirm')}
                 </Button>
               </div>
             ))}

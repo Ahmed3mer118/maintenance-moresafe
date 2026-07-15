@@ -24,7 +24,8 @@
     "reports": "Reports",
     "sla": "SLA",
     "preventive": "Preventive",
-    "audit": "Audit Logs"
+    "audit": "Audit Logs",
+    "notifications": "Notifications"
   },
   "common": {
     "add": "Add",
@@ -44,7 +45,26 @@
     "active": "Active",
     "inactive": "Inactive",
     "success": "Success",
-    "error": "Error"
+    "error": "Error",
+    "myTeams": "My Teams",
+    "back": "Back",
+    "confirm": "Confirm",
+    "close": "Close"
+  },
+  "login": {
+    "subtitle": "Sign in to your account",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign In",
+    "demo": "Demo: admin@erp.com / Admin@123",
+    "welcome": "Welcome back!"
+  },
+  "notifications": {
+    "subtitle": "Your role-specific alerts — click to open the related ticket or task",
+    "empty": "No notifications yet",
+    "markAllRead": "Mark all as read",
+    "genericTitle": "Notification",
+    "unread": "Unread"
   },
   "tickets": {
     "title": "Maintenance Tickets",
@@ -54,6 +74,20 @@
     "editTicket": "Edit Ticket",
     "noTickets": "No tickets found"
   },
+  "myTasks": {
+    "title": "My Tasks",
+    "subtitle": "All your assigned maintenance tasks",
+    "empty": "No tasks in this category",
+    "tabs": {
+      "all": "All",
+      "assigned": "Assigned",
+      "accepted": "Accepted",
+      "in_progress": "In Progress",
+      "waiting_materials": "Materials",
+      "completed": "Completed",
+      "approved": "Approved"
+    }
+  },
   "worker": {
     "startWork": "Start Work",
     "completeTask": "Complete Task",
@@ -61,18 +95,88 @@
     "issuePhotos": "Issue Photos (from school)",
     "saveNotes": "Save Notes",
     "uploadFailed": "Upload failed",
-    "photosUploaded": "Photos uploaded"
+    "photosUploaded": "Photos uploaded",
+    "approved": "Approved by leader",
+    "underReview": "Under Review",
+    "viewAll": "View All",
+    "activeTasks": "Active Tasks",
+    "underReviewSection": "Under Review",
+    "approvedSection": "Approved",
+    "allCaughtUp": "All caught up!",
+    "materialRequests": "Material Requests",
+    "today": "Today",
+    "pending": "Pending",
+    "completed": "Completed",
+    "materialsKpi": "Materials"
   },
   "school": {
     "submitReport": "Submit Report",
     "trackMaintenance": "Track Maintenance & Repairs",
-    "appointments": "Scheduled Visits"
+    "appointments": "Scheduled Visits",
+    "subtitle": "Track maintenance for your school",
+    "noVisits": "No scheduled visits",
+    "awaitingConfirmation": "Awaiting Confirmation",
+    "openTickets": "Open Tickets",
+    "closedTickets": "Closed Tickets",
+    "averageRating": "Average Rating",
+    "visitLabel": "Visit"
   },
   "leader": {
     "pendingReviews": "Pending Reviews",
     "approve": "Approve",
     "reject": "Reject",
-    "rework": "Rework"
+    "rework": "Rework",
+    "noteRequired": "Please write a reason for the worker",
+    "activeTickets": "Active Tickets",
+    "viewAll": "View All",
+    "slaAlerts": "SLA Alerts",
+    "slaOk": "All tickets within SLA ✓",
+    "teamWorkers": "Team Workers",
+    "noWorkers": "No workers assigned",
+    "noActiveTickets": "No active tickets",
+    "noReviews": "No tasks awaiting review",
+    "waitingMaterials": "Waiting Materials",
+    "teamsLabel": "Teams",
+    "available": "Available",
+    "busy": "Busy",
+    "viewTicket": "View ticket",
+    "viewWorker": "Worker details"
+  },
+  "warehouse": {
+    "title": "Warehouse Dashboard",
+    "subtitle": "Material requests & inventory alerts",
+    "pendingRequests": "Pending Requests",
+    "approvedToday": "Approved Today",
+    "lowStock": "Low Stock Items",
+    "totalSkus": "Total SKUs",
+    "materialRequests": "Material Requests",
+    "lowStockAlert": "Low Stock Alert",
+    "stockOk": "Stock levels OK ✓",
+    "noPending": "No pending requests"
+  },
+  "admin": {
+    "title": "Admin Dashboard",
+    "statusBreakdown": "Status Breakdown",
+    "topProblems": "Most Repeated Problems",
+    "openTickets": "Open Tickets",
+    "closedTickets": "Closed Tickets",
+    "avgResolution": "Avg Resolution (hrs)",
+    "slaCompliance": "SLA Compliance",
+    "inventoryCost": "Inventory Cost"
+  },
+  "materialRequests": {
+    "titleWarehouse": "Material Requests",
+    "titleWorker": "My Material Requests",
+    "subtitleWarehouse": "Review, approve with quantity adjustments, or reject with reason",
+    "subtitleWorker": "Track your requests — open a task to submit a new request",
+    "newFromTask": "New Request from Task",
+    "empty": "No material requests",
+    "approve": "Approve",
+    "reject": "Reject",
+    "filterAll": "All",
+    "filterPending": "Pending",
+    "filterApproved": "Approved",
+    "filterRejected": "Rejected"
   },
   "settings": {
     "title": "System Settings",
@@ -87,5 +191,19 @@
       "general": "General Tools",
       "consumables": "Consumables"
     }
+  },
+  "language": {
+    "switchToEn": "Switch to English",
+    "switchToAr": "Switch to Arabic"
+  },
+  "theme": {
+    "light": "Switch to light mode",
+    "dark": "Switch to dark mode"
+  },
+  "layout": {
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "notifications": "Notifications",
+    "notificationsUnread": "Notifications ({{count}} unread)"
   }
 }

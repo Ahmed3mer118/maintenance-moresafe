@@ -31,10 +31,10 @@ export default function LoginPage() {
     try {
       const res = await api.post('/auth/login', data);
       dispatch(setCredentials(res.data.data));
-      addToast('Welcome back!', 'success');
+      addToast(t('login.welcome'), 'success');
       navigate('/');
     } catch (err) {
-      addToast(err.response?.data?.message || 'Login failed', 'error');
+      addToast(err.response?.data?.message || t('common.error'), 'error');
     }
   };
 
@@ -48,12 +48,12 @@ export default function LoginPage() {
           <h1 className="text-lg font-extrabold tracking-tight text-navy dark:text-gray-100">
             {t('app.name')}
           </h1>
-          <p className="mt-1 text-sm text-muted">Sign in to your account</p>
+          <p className="mt-1 text-sm text-muted">{t('login.subtitle')}</p>
         </div>
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 p-8">
           <Input
-            label="Email"
+            label={t('login.email')}
             type="email"
             placeholder="admin@erp.com"
             autoComplete="email"
@@ -61,7 +61,7 @@ export default function LoginPage() {
             {...register('email')}
           />
           <Input
-            label="Password"
+            label={t('login.password')}
             type="password"
             placeholder="••••••••"
             autoComplete="current-password"
@@ -69,13 +69,13 @@ export default function LoginPage() {
             {...register('password')}
           />
           <Button type="submit" className="w-full" loading={isSubmitting}>
-            Sign In
+            {t('login.submit')}
           </Button>
         </form>
 
-        <p className="border-t border-[#e8edf4] px-8 py-4 text-center text-[11px] text-muted dark:border-gray-800">
-          Demo: admin@erp.com / Admin@123
-        </p>
+        {/* <p className="border-t border-[#e8edf4] px-8 py-4 text-center text-[11px] text-muted dark:border-gray-800">
+          {t('login.demo')}
+        </p> */}
       </div>
     </div>
   );

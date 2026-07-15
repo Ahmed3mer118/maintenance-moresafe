@@ -24,7 +24,8 @@
     "reports": "التقارير",
     "sla": "اتفاقية الخدمة",
     "preventive": "الصيانة الوقائية",
-    "audit": "سجل التدقيق"
+    "audit": "سجل التدقيق",
+    "notifications": "الإشعارات"
   },
   "common": {
     "add": "إضافة",
@@ -44,7 +45,26 @@
     "active": "نشط",
     "inactive": "غير نشط",
     "success": "تم بنجاح",
-    "error": "خطأ"
+    "error": "خطأ",
+    "myTeams": "فرقي",
+    "back": "رجوع",
+    "confirm": "تأكيد",
+    "close": "إغلاق"
+  },
+  "login": {
+    "subtitle": "سجّل الدخول إلى حسابك",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "submit": "تسجيل الدخول",
+    "demo": "تجريبي: admin@erp.com / Admin@123",
+    "welcome": "مرحباً بعودتك!"
+  },
+  "notifications": {
+    "subtitle": "إشعاراتك حسب دورك — اضغط للانتقال للبلاغ أو المهمة",
+    "empty": "لا توجد إشعارات",
+    "markAllRead": "تعليم الكل كمقروء",
+    "genericTitle": "إشعار",
+    "unread": "غير مقروء"
   },
   "tickets": {
     "title": "بلاغات الصيانة",
@@ -54,6 +74,20 @@
     "editTicket": "تعديل البلاغ",
     "noTickets": "لا توجد بلاغات"
   },
+  "myTasks": {
+    "title": "مهامي",
+    "subtitle": "جميع مهام الصيانة المسندة إليك",
+    "empty": "لا توجد مهام في هذا التصنيف",
+    "tabs": {
+      "all": "الكل",
+      "assigned": "مسند",
+      "accepted": "مقبول",
+      "in_progress": "جاري",
+      "waiting_materials": "مواد",
+      "completed": "مكتمل",
+      "approved": "موافق"
+    }
+  },
   "worker": {
     "startWork": "بدء العمل",
     "completeTask": "إنهاء المهمة",
@@ -61,18 +95,88 @@
     "issuePhotos": "صور المشكلة (من المدرسة)",
     "saveNotes": "حفظ الملاحظات",
     "uploadFailed": "فشل رفع الصور",
-    "photosUploaded": "تم رفع الصور"
+    "photosUploaded": "تم رفع الصور",
+    "approved": "تمت الموافقة من القائد",
+    "underReview": "قيد المراجعة",
+    "viewAll": "عرض الكل",
+    "activeTasks": "مهام نشطة",
+    "underReviewSection": "قيد المراجعة",
+    "approvedSection": "موافق عليها",
+    "allCaughtUp": "لا توجد مهام معلّقة!",
+    "materialRequests": "طلبات المواد",
+    "today": "اليوم",
+    "pending": "معلّقة",
+    "completed": "مكتملة",
+    "materialsKpi": "المواد"
   },
   "school": {
     "submitReport": "إرسال بلاغ",
     "trackMaintenance": "متابعة الصيانة والتصليحات",
-    "appointments": "مواعيد الزيارات"
+    "appointments": "مواعيد الزيارات",
+    "subtitle": "تابع صيانة مدرستك",
+    "noVisits": "لا توجد زيارات مجدولة",
+    "awaitingConfirmation": "بانتظار التأكيد",
+    "openTickets": "بلاغات مفتوحة",
+    "closedTickets": "بلاغات مغلقة",
+    "averageRating": "متوسط التقييم",
+    "visitLabel": "زيارة"
   },
   "leader": {
     "pendingReviews": "بانتظار المراجعة",
     "approve": "موافقة",
     "reject": "رفض",
-    "rework": "إعادة عمل"
+    "rework": "إعادة عمل",
+    "noteRequired": "يرجى كتابة سبب للعامل",
+    "activeTickets": "بلاغات نشطة",
+    "viewAll": "عرض الكل",
+    "slaAlerts": "تنبيهات SLA",
+    "slaOk": "جميع البلاغات ضمن SLA ✓",
+    "teamWorkers": "عمال الفريق",
+    "noWorkers": "لا يوجد عمال",
+    "noActiveTickets": "لا توجد بلاغات نشطة",
+    "noReviews": "لا مهام بانتظار المراجعة",
+    "waitingMaterials": "بانتظار المواد",
+    "teamsLabel": "الفرق",
+    "available": "متاح",
+    "busy": "مشغول",
+    "viewTicket": "عرض البلاغ",
+    "viewWorker": "تفاصيل العامل"
+  },
+  "warehouse": {
+    "title": "لوحة المخزن",
+    "subtitle": "طلبات المواد وتنبيهات المخزون",
+    "pendingRequests": "طلبات معلّقة",
+    "approvedToday": "موافق عليها اليوم",
+    "lowStock": "أصناف منخفضة",
+    "totalSkus": "إجمالي الأصناف",
+    "materialRequests": "طلبات المواد",
+    "lowStockAlert": "تنبيه مخزون منخفض",
+    "stockOk": "مستويات المخزون جيدة ✓",
+    "noPending": "لا توجد طلبات معلّقة"
+  },
+  "admin": {
+    "title": "لوحة الأدمن",
+    "statusBreakdown": "توزيع الحالات",
+    "topProblems": "أكثر المشاكل تكراراً",
+    "openTickets": "بلاغات مفتوحة",
+    "closedTickets": "بلاغات مغلقة",
+    "avgResolution": "متوسط الحل (ساعة)",
+    "slaCompliance": "الالتزام بـ SLA",
+    "inventoryCost": "تكلفة المخزون"
+  },
+  "materialRequests": {
+    "titleWarehouse": "طلبات المواد",
+    "titleWorker": "طلباتي للمواد",
+    "subtitleWarehouse": "راجع، وافق مع تعديل الكميات، أو ارفض مع ذكر السبب",
+    "subtitleWorker": "تابع طلباتك — افتح مهمة لإرسال طلب جديد",
+    "newFromTask": "طلب جديد من مهمة",
+    "empty": "لا توجد طلبات مواد",
+    "approve": "موافقة",
+    "reject": "رفض",
+    "filterAll": "الكل",
+    "filterPending": "معلّقة",
+    "filterApproved": "موافق",
+    "filterRejected": "مرفوض"
   },
   "settings": {
     "title": "إعدادات النظام",
@@ -87,5 +191,19 @@
       "general": "أدوات عامة",
       "consumables": "مستهلكات"
     }
+  },
+  "language": {
+    "switchToEn": "التبديل إلى الإنجليزية",
+    "switchToAr": "التبديل إلى العربية"
+  },
+  "theme": {
+    "light": "الوضع الفاتح",
+    "dark": "الوضع الداكن"
+  },
+  "layout": {
+    "openMenu": "فتح القائمة",
+    "closeMenu": "إغلاق القائمة",
+    "notifications": "الإشعارات",
+    "notificationsUnread": "الإشعارات ({{count}} غير مقروء)"
   }
 }

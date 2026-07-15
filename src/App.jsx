@@ -36,9 +36,23 @@ import {
   InventoryPage,
   MaterialRequestsPage,
 } from './routes/lazyPages';
-import { selectIsAuthenticated } from './store/authSlice';
+import { selectIsAuthenticated, setUnreadCount } from './store/authSlice';
 import { useEffect } from 'react';
+import { useDispatch } from 'react-redux';
+import { useNotifications } from './hooks/useApi';
 import './i18n';
+
+function useNotificationBadge() {
+  const dispatch = useDispatch();
+  const isAuth = useSelector(selectIsAuthenticated);
+  const { data } = useNotifications({}, { enabled: isAuth });
+
+  useEffect(() => {
+    if (typeof data?.unread === 'number') {
+      dispatch(setUnreadCount(data.unread));
+    }
+  }, [data?.unread, dispatch]);
+}
 
 function ProtectedRoute({ children }) {
   const isAuth = useSelector(selectIsAuthenticated);
@@ -48,6 +62,7 @@ function ProtectedRoute({ children }) {
 
 function AppRoutes() {
   useSocket();
+  useNotificationBadge();
 
   useEffect(() => {
     requestNotificationPermission();

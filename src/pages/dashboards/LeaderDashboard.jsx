@@ -67,7 +67,7 @@ function ReviewTaskCard({ task, onDone }) {
             {task.workingHours > 0 && <p className="text-xs text-gray-400">Hours: {task.workingHours}</p>}
           </div>
           <div className="flex flex-wrap gap-1">
-            <IconButton icon={Eye} label="Worker details" variant="primary" onClick={() => navigate(`/leader/tasks/${task._id}`)} />
+            <IconButton icon={Eye} label={t('leader.viewWorker')} variant="primary" onClick={() => navigate(`/leader/tasks/${task._id}`)} />
             <IconButton icon={CheckCircle} label={t('leader.approve')} variant="primary" onClick={() => review('approve')} />
             <IconButton icon={RotateCcw} label={t('leader.rework')} onClick={() => review('rework')} />
             <IconButton icon={XCircle} label={t('leader.reject')} variant="danger" onClick={() => review('reject')} />
@@ -118,32 +118,32 @@ export default function LeaderDashboard({ data, isLoading, refetch }) {
         <h1 className="text-2xl font-bold">{t('nav.dashboardLeader')}</h1>
         {teamLabels && (
           <p className="text-sm text-gray-500">
-            {teams.length > 1 ? 'Teams / الفرق: ' : ''}{teamLabels}
+            {teams.length > 1 ? `${t('leader.teamsLabel')}: ` : ''}{teamLabels}
           </p>
         )}
       </div>
 
       {/* KPIs */}
       <div className="grid gap-3 grid-cols-2 lg:grid-cols-4">
-        <StatCard label="Active Tickets" value={kpis.assignedTickets} icon={Ticket} color="brand" />
-        <StatCard label="Pending Reviews" value={kpis.pendingReviews} icon={Clock} color="purple" />
-        <StatCard label="Waiting Materials" value={kpis.waitingMaterials} icon={AlertTriangle} color="orange" />
-        <StatCard label="SLA Alerts" value={kpis.slaAlerts} icon={AlertTriangle} color="red" />
+        <StatCard label={t('leader.activeTickets')} value={kpis.assignedTickets} icon={Ticket} color="brand" />
+        <StatCard label={t('leader.pendingReviews')} value={kpis.pendingReviews} icon={Clock} color="purple" />
+        <StatCard label={t('leader.waitingMaterials')} value={kpis.waitingMaterials} icon={AlertTriangle} color="orange" />
+        <StatCard label={t('leader.slaAlerts')} value={kpis.slaAlerts} icon={AlertTriangle} color="red" />
       </div>
 
       <div className="grid gap-4 lg:grid-cols-3">
         {/* Active Tickets */}
         <div className="lg:col-span-2 space-y-4">
           <Card
-            title="Active Tickets"
+            title={t('leader.activeTickets')}
             action={
               <Button variant="secondary" size="sm" onClick={() => navigate('/tickets')}>
-                View All
+                {t('leader.viewAll')}
               </Button>
             }
           >
             {activeTickets.length === 0 ? (
-              <p className="py-6 text-center text-sm text-gray-500">No active tickets</p>
+              <p className="py-6 text-center text-sm text-gray-500">{t('leader.noActiveTickets')}</p>
             ) : (
               <div className="space-y-2">
                 {activeTickets.map((ticket) => (
@@ -164,7 +164,7 @@ export default function LeaderDashboard({ data, isLoading, refetch }) {
                     </div>
                     <IconButton
                       icon={Eye}
-                      label="View ticket"
+                      label={t('leader.viewTicket')}
                       variant="primary"
                       onClick={() => navigate(`/tickets/${ticket._id}`)}
                     />
@@ -177,7 +177,7 @@ export default function LeaderDashboard({ data, isLoading, refetch }) {
           {/* Pending Reviews */}
           <Card title={t('leader.pendingReviews')}>
             {pendingReviewTasks.length === 0 ? (
-              <p className="py-6 text-center text-sm text-gray-500">No tasks awaiting review</p>
+              <p className="py-6 text-center text-sm text-gray-500">{t('leader.noReviews')}</p>
             ) : (
               <div className="space-y-3">
                 {pendingReviewTasks.map((task) => (
@@ -190,30 +190,37 @@ export default function LeaderDashboard({ data, isLoading, refetch }) {
         {/* Sidebar */}
         <div className="space-y-4">
           {/* SLA Alerts */}
-          <Card title="SLA Alerts">
+          <Card title={t('leader.slaAlerts')}>
             {slaAlertTickets.length === 0 ? (
-              <p className="py-4 text-center text-sm text-green-600">All tickets within SLA ✓</p>
+              <p className="py-4 text-center text-sm text-green-600">{t('leader.slaOk')}</p>
             ) : (
               <div className="space-y-2">
-                {slaAlertTickets.map((t) => (
-                  <button
-                    key={t._id}
-                    onClick={() => navigate(`/tickets/${t._id}`)}
-                    className="w-full rounded-lg border border-red-200 bg-red-50 p-3 text-left dark:border-red-900 dark:bg-red-900/20"
+                {slaAlertTickets.map((tkt) => (
+                  <div
+                    key={tkt._id}
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => navigate(`/tickets/${tkt._id}`)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        navigate(`/tickets/${tkt._id}`);
+                      }
+                    }}
+                    className="w-full cursor-pointer rounded-lg border border-red-200 bg-red-50 p-3 text-start dark:border-red-900 dark:bg-red-900/20"
                   >
-                    <p className="font-mono text-xs text-red-600">{t.ticketNumber}</p>
-                    <p className="text-sm font-medium">{t.title}</p>
-                    <p className="text-xs text-red-500">Due: {formatDate(t.slaDeadline)}</p>
-                  </button>
+                    <p className="font-mono text-xs text-red-600">{tkt.ticketNumber}</p>
+                    <p className="text-sm font-medium">{tkt.title}</p>
+                    <p className="text-xs text-red-500">{formatDate(tkt.slaDeadline)}</p>
+                  </div>
                 ))}
               </div>
             )}
           </Card>
 
-          {/* Team Workers */}
-          <Card title="Team Workers">
+          <Card title={t('leader.teamWorkers')}>
             {teamWorkers.length === 0 ? (
-              <p className="py-4 text-center text-sm text-gray-500">No workers assigned</p>
+              <p className="py-4 text-center text-sm text-gray-500">{t('leader.noWorkers')}</p>
             ) : (
               <div className="space-y-2">
                 {teamWorkers.map((w) => (
@@ -230,7 +237,7 @@ export default function LeaderDashboard({ data, isLoading, refetch }) {
                     <span
                       className={`badge ${w.isAvailable ? 'bg-green-100 text-green-700' : 'bg-gray-200 text-gray-600'}`}
                     >
-                      {w.isAvailable ? 'Available' : 'Busy'}
+                      {w.isAvailable ? t('leader.available') : t('leader.busy')}
                     </span>
                   </div>
                 ))}

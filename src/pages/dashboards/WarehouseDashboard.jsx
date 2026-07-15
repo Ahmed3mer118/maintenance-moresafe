@@ -1,5 +1,6 @@
 import { Ticket, CheckCircle, Package, AlertTriangle } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 import Card, { StatCard } from '../../components/ui/Card';
 import StatusBadge from '../../components/ui/StatusBadge';
 import Button from '../../components/ui/Button';
@@ -7,34 +8,36 @@ import { formatDate } from '../../lib/utils';
 import { pickKpis } from '../../lib/dashboardData';
 
 export default function WarehouseDashboard({ data }) {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
   const { pendingRequests = [], lowStockItems = [] } = data || {};
   const kpis = pickKpis(data || {});
 
   return (
     <div className="page-container space-y-6 pb-8">
       <div>
-        <h1 className="text-2xl font-bold">Warehouse Dashboard</h1>
-        <p className="text-sm text-gray-500">Material requests & inventory alerts</p>
+        <h1 className="text-lg font-extrabold tracking-tight text-navy dark:text-gray-100">{t('warehouse.title')}</h1>
+        <p className="text-sm text-muted">{t('warehouse.subtitle')}</p>
       </div>
 
       <div className="grid gap-3 grid-cols-2 lg:grid-cols-4">
-        <StatCard label="Pending Requests" value={kpis.pendingRequests} icon={Package} color="orange" />
-        <StatCard label="Approved Today" value={kpis.approvedToday} icon={CheckCircle} color="green" />
-        <StatCard label="Low Stock Items" value={kpis.lowStockCount} icon={AlertTriangle} color="red" />
-        <StatCard label="Total SKUs" value={kpis.totalItems} icon={Package} color="brand" />
+        <StatCard label={t('warehouse.pendingRequests')} value={kpis.pendingRequests} icon={Package} color="orange" />
+        <StatCard label={t('warehouse.approvedToday')} value={kpis.approvedToday} icon={CheckCircle} color="green" />
+        <StatCard label={t('warehouse.lowStock')} value={kpis.lowStockCount} icon={AlertTriangle} color="red" />
+        <StatCard label={t('warehouse.totalSkus')} value={kpis.totalItems} icon={Package} color="brand" />
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Card
-          title="Pending Material Requests"
+          title={t('warehouse.pendingRequests')}
           action={
-            <Link to="/material-requests">
-              <Button variant="secondary" size="sm">Material Requests</Button>
-            </Link>
+            <Button variant="secondary" size="sm" onClick={() => navigate('/material-requests')}>
+              {t('warehouse.materialRequests')}
+            </Button>
           }
         >
           {pendingRequests.length === 0 ? (
-            <p className="py-6 text-center text-sm text-gray-500">No pending requests</p>
+            <p className="py-6 text-center text-sm text-muted">{t('warehouse.noPending')}</p>
           ) : (
             <div className="space-y-2">
               {pendingRequests.map((req) => (
@@ -62,9 +65,9 @@ export default function WarehouseDashboard({ data }) {
           )}
         </Card>
 
-        <Card title="Low Stock Alert">
+        <Card title={t('warehouse.lowStockAlert')}>
           {lowStockItems.length === 0 ? (
-            <p className="py-6 text-center text-sm text-green-600">Stock levels OK ✓</p>
+            <p className="py-6 text-center text-sm text-green-600">{t('warehouse.stockOk')}</p>
           ) : (
             <div className="space-y-2">
               {lowStockItems.map((item) => (

@@ -107,7 +107,7 @@ function Layout({ children }) {
             type="button"
             className="shrink-0 rounded-xl p-1.5 text-[#cdd9ea] hover:bg-white/10 lg:hidden"
             onClick={() => dispatch(setSidebarOpen(false))}
-            aria-label="Close menu"
+            aria-label={t('layout.closeMenu')}
           >
             <X className="h-5 w-5" />
           </button>
@@ -162,7 +162,7 @@ function Layout({ children }) {
             type="button"
             className="shrink-0 rounded-xl p-2 text-navy hover:bg-[#f9fbfe] dark:text-gray-200 dark:hover:bg-gray-800 lg:hidden"
             onClick={() => dispatch(setSidebarOpen(true))}
-            aria-label="Open menu"
+            aria-label={t('layout.openMenu')}
           >
             <Menu className="h-6 w-6" />
           </button>
@@ -173,14 +173,18 @@ function Layout({ children }) {
               type="button"
               onClick={() => dispatch(toggleDarkMode())}
               className="rounded-xl border border-[#e3e9f2] p-2 text-navy hover:bg-[#f9fbfe] dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800"
-              aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+              aria-label={darkMode ? t('theme.light') : t('theme.dark')}
             >
               {darkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </button>
             <NavLink
               to="/notifications"
               className="relative rounded-xl border border-[#e3e9f2] p-2 text-navy hover:bg-[#f9fbfe] dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800"
-              aria-label={unreadCount > 0 ? `Notifications (${unreadCount} unread)` : 'Notifications'}
+              aria-label={
+                unreadCount > 0
+                  ? t('layout.notificationsUnread', { count: unreadCount > 9 ? '9+' : unreadCount })
+                  : t('layout.notifications')
+              }
             >
               <Bell className="h-5 w-5" />
               {unreadCount > 0 && (

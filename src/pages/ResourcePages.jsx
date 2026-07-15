@@ -196,14 +196,6 @@ export function WorkersPage() {
   );
 }
 
-export function NotificationsPage() {
-  return (
-    <div className="page-container">
-      <h1 className="text-2xl font-bold">Notifications</h1>
-    </div>
-  );
-}
-
 export function AuditPage() {
   return (
     <div className="page-container">

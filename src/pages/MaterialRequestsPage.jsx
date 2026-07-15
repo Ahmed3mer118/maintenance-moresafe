@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { CheckCircle, XCircle, Plus } from 'lucide-react';
 import { useMaterialRequests } from '../hooks/useApi';
 import Card from '../components/ui/Card';
@@ -129,6 +130,7 @@ function RejectModal({ request, onClose, onDone }) {
 
 export default function MaterialRequestsPage() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const user = useSelector((s) => s.auth.user);
   const roles = user?.roles || [];
   const isWarehouse = roles.some((r) => ['super_admin', 'maintenance_manager', 'warehouse_keeper'].includes(r));
@@ -144,6 +146,13 @@ export default function MaterialRequestsPage() {
   });
   const requests = data?.data || [];
 
+  const filterTabs = [
+    { key: '', labelKey: 'materialRequests.filterAll' },
+    { key: 'pending', labelKey: 'materialRequests.filterPending' },
+    { key: 'approved', labelKey: 'materialRequests.filterApproved' },
+    { key: 'rejected', labelKey: 'materialRequests.filterRejected' },
+  ];
+
   const refetchAll = () => {
     refetch();
     qc.invalidateQueries({ queryKey: ['dashboard'] });
@@ -154,32 +163,30 @@ export default function MaterialRequestsPage() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-bold">
-            {isWarehouse ? 'Material Requests / طلبات المواد' : 'My Material Requests / طلباتي'}
+            {isWarehouse ? t('materialRequests.titleWarehouse') : t('materialRequests.titleWorker')}
           </h1>
           <p className="text-sm text-gray-500">
-            {isWarehouse
-              ? 'Review, approve with quantity adjustments, or reject with reason'
-              : 'Track your material requests — open a task to submit a new request'}
+            {isWarehouse ? t('materialRequests.subtitleWarehouse') : t('materialRequests.subtitleWorker')}
           </p>
         </div>
         {isWorker && (
           <Button onClick={() => navigate('/my-tasks')}>
-            <Plus className="h-4 w-4" /> New Request from Task / طلب من مهمة
+            <Plus className="h-4 w-4" /> {t('materialRequests.newFromTask')}
           </Button>
         )}
       </div>
 
       <div className="flex flex-wrap gap-2">
-        {['', 'pending', 'approved', 'rejected'].map((s) => (
+        {filterTabs.map((tab) => (
           <button
-            key={s || 'all'}
+            key={tab.key || 'all'}
             type="button"
-            onClick={() => setStatusFilter(s)}
+            onClick={() => setStatusFilter(tab.key)}
             className={`rounded-lg px-3 py-1.5 text-sm capitalize ${
-              statusFilter === s ? 'bg-brand-600 text-white' : 'bg-gray-100 dark:bg-gray-800'
+              statusFilter === tab.key ? 'bg-brand-600 text-white' : 'bg-gray-100 dark:bg-gray-800'
             }`}
           >
-            {s || 'All'}
+            {t(tab.labelKey)}
           </button>
         ))}
       </div>
@@ -188,7 +195,7 @@ export default function MaterialRequestsPage() {
         <div className="skeleton h-40 rounded-xl" />
       ) : requests.length === 0 ? (
         <Card>
-          <p className="py-8 text-center text-sm text-gray-500">No material requests</p>
+          <p className="py-8 text-center text-sm text-gray-500">{t('materialRequests.empty')}</p>
         </Card>
       ) : (
         <div className="space-y-3">
@@ -224,8 +231,8 @@ export default function MaterialRequestsPage() {
                 </div>
                 {isWarehouse && req.status === 'pending' && (
                   <div className="flex shrink-0 gap-2">
-                    <Button size="sm" onClick={() => setApproveReq(req)}>Approve</Button>
-                    <Button size="sm" variant="danger" onClick={() => setRejectReq(req)}>Reject</Button>
+                    <Button size="sm" onClick={() => setApproveReq(req)}>{t('materialRequests.approve')}</Button>
+                    <Button size="sm" variant="danger" onClick={() => setRejectReq(req)}>{t('materialRequests.reject')}</Button>
                   </div>
                 )}
               </div>

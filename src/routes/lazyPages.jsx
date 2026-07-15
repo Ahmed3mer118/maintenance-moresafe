@@ -33,9 +33,7 @@ export const TeamsPage = lazy(() =>
 export const WorkersPage = lazy(() =>
   import('../pages/ResourcePages').then((m) => ({ default: m.WorkersPage }))
 );
-export const NotificationsPage = lazy(() =>
-  import('../pages/ResourcePages').then((m) => ({ default: m.NotificationsPage }))
-);
+export const NotificationsPage = lazy(() => import('../pages/NotificationsPage'));
 export const AuditPage = lazy(() =>
   import('../pages/ResourcePages').then((m) => ({ default: m.AuditPage }))
 );

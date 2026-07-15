@@ -1,9 +1,9 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useMemo } from 'react';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import api, { getErrorMessage } from '../lib/api';
 import { queryKeys, cachePolicy } from '../lib/queryClient';
-import { selectUser } from '../store/authSlice';
+import { setUnreadCount, selectUser } from '../store/authSlice';
 import { resolveDashboardPayload } from '../lib/dashboardData';
 import {
   getLeaderTeamIds,
@@ -284,14 +284,48 @@ export const useMaterialRequests = (filters = {}) =>
     },
   });
 
-export const useNotifications = () =>
+export const useNotifications = (filters = {}, options = {}) =>
   useQuery({
-    queryKey: queryKeys.notifications(),
+    queryKey: queryKeys.notifications(filters),
     queryFn: async () => {
-      const { data } = await api.get('/notifications');
+      const { data } = await api.get('/notifications', { params: { page: 1, limit: 50, ...filters } });
+      const items = data.data || data.notifications || [];
+      const unread =
+        data.unread ??
+        data.unreadCount ??
+        items.filter((n) => !n.isRead).length;
+      return { items, unread, pagination: data.pagination };
+    },
+    ...cachePolicy.notifications,
+    ...options,
+  });
+
+export const useMarkNotificationRead = () => {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (id) => {
+      const { data } = await api.patch(`/notifications/${id}/read`);
       return data;
     },
-    refetchInterval: 60000,
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['notifications'] });
+    },
   });
+};
+
+export const useMarkAllNotificationsRead = () => {
+  const qc = useQueryClient();
+  const dispatch = useDispatch();
+  return useMutation({
+    mutationFn: async () => {
+      const { data } = await api.post('/notifications/read-all');
+      return data;
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['notifications'] });
+      dispatch(setUnreadCount(0));
+    },
+  });
+};
 
 export { getErrorMessage };

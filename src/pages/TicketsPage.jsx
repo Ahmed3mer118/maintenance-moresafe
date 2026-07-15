@@ -66,11 +66,11 @@ export default function TicketsPage() {
 
         <div className="relative flex-1">
 
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+          <Search className="absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
 
           <input
 
-            className="input pl-10"
+            className="input ps-10"
 
             placeholder={t('tickets.searchPlaceholder')}
 
